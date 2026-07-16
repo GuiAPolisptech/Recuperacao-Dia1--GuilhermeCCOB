@@ -67,7 +67,9 @@
 
 
                 <div class="btn-nav">
+                    <button onclick="nova()">
                     <h3>Painel</h3>
+                    </button>
                 </div>
 
             </div>
@@ -83,7 +85,9 @@
                 <div class="container">
                     <h1>Painel</h1>
                     <div class="div-results">
-
+                        <div style="width: 500px; height: 500px;justify-content: center;" id="chart">
+                            <canvas id="mychart"></canvas>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -100,15 +104,62 @@
 
     let proximaAtualizacao;
 
-    window.onload = exibirAquariosDoUsuario();
+    // window.onload = nova();
+    var genero = [];
+    var dados = [];
+
+    const ctx = document.getElementById('mychart');
+
+        new Chart(ctx, {
+        type: 'bar',
+        data : {
+        labels: genero,
+        datasets: [{
+        label: "",
+        data: dados,
+        borderWidth: 1
+      }]
+    }
+  });
+
+
+    function nova(){
+        
+     
+
+   fetch("/generos/listar").then(function (resposta) {
+            if (resposta.ok) {
+                if (resposta.status == 204) {
+                    throw "Nenhum resultado encontrado";
+                }
+
+                resposta.json().then(function (resposta) {
+                    console.log("Dados recebidos: ", JSON.stringify(resposta));
+                    for(let i = 0; i < resposta.length; i++){
+                        genero.push(resposta[i].nome)
+                        console.error(resposta[i].nome);
+                    }
+                    
+
+                });
+            } else {
+                throw ('Houve um erro na API!');
+            }
+        }).catch(function (resposta) {
+
+        });
+
+    }
 
     function exibirAquariosDoUsuario() {
+
         var aquarios = JSON.parse(sessionStorage.AQUARIOS);
-        aquarios.forEach(item => {
+      /*  aquarios.forEach(item => {
             document.getElementById("btnAquario").innerHTML += `
             <button class="btn-chart" onclick="exibirAquario(${item.id})" id="btnAquario${item.id}">${item.descricao}</button>
             `
-
+            console.log(item.id)
+            
             document.getElementById("graficos").innerHTML += `
                 <div id="grafico${item.id}" class="display-none">
                     <h3 class="tituloGraficos">
@@ -122,10 +173,9 @@
                     </div>
                 </div>
             `
-
-            obterDadosGrafico(item.id)
-        });
-
+            obterDadosGrafico();
+            });*/
+            
         if (aquarios.length > 0) {
             exibirAquario(aquarios[0].id)
         }
@@ -180,6 +230,9 @@
 
     //     Se quiser alterar a busca, ajuste as regras de negócio em src/controllers
     //     Para ajustar o "select", ajuste o comando sql em src/models
+    
+   
+    
     function obterDadosGrafico(idAquario) {
 
         alterarTitulo(idAquario)
@@ -204,6 +257,34 @@
             .catch(function (error) {
                 console.error(`Erro na obtenção dos dados p/ gráfico: ${error.message}`);
             });
+
+             fetch("/generos/listar").then(function (resposta) {
+            if (resposta.ok) {
+                if (resposta.status == 204) {
+                    var lista = document.getElementById("fkGenero_lista");
+                    var fkGenero_item_lista = document.createElement("option");
+                    fkGenero_item_lista.innerHTML = "Nenhuma opção encontrada. Cadastre um gênero na aba lateral."
+                    throw "Nenhum resultado encontrado";
+                }
+
+                resposta.json().then(function (resposta) {
+                    console.log("Dados recebidos: ", resposta);
+
+                    for (let i = 0; i < resposta.length; i++) {
+                        genero.push(resposta[i].nome);
+
+                        }
+                    
+
+                });
+            } else {
+                throw ('Houve um erro na API!');
+            }
+        }).catch(function (resposta) {
+            console.error(resposta);
+
+        });
+    
     }
 
     // Esta função *plotarGrafico* usa os dados capturados na função anterior para criar o gráfico
@@ -328,4 +409,5 @@
             });
 
     }
+    
 </script>

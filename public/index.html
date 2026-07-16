@@ -95,8 +95,11 @@
 </html>
 
 <script>
+  
 
   function selecionarLivrosTodos() {
+    
+
     fetch("/livros/listar").then(function (resposta) {
       if (resposta.ok) {
         if (resposta.status == 204) {
@@ -109,12 +112,11 @@
 
         resposta.json().then(function (resposta) {
           console.log("Dados recebidos: ", JSON.stringify(resposta));
-
           var feed = document.getElementById("feed_container");
           feed.innerHTML = "";
           for (let i = 0; i < resposta.length; i++) {
             var item = resposta[i];
-
+            
             var divitem = document.createElement("div");
             var spanID = document.createElement("span");
             var spanTitulo = document.createElement("span");
@@ -126,33 +128,36 @@
             var divButtons = document.createElement("div");
             var btnEditar = document.createElement("button");
             var btnDeletar = document.createElement("button");
+            
+          
 
             spanID.innerHTML = "ID: <b>" + item.id + "</b>";
             spanTitulo.innerHTML = "Título: <b>" + item.titulo + "</b>";
             spanPrecoCompra.innerHTML = "Preço de Compra (R$): <b>" + item.precoCompra + "<b>";
-            spanPrecoVenda.innerHTML = "Preço de Venda (R$): <b>" + item.precoVenda + "<b>";
-            spanAutor.innerHTML = "Autor do Livro: <b>" + item.nomeAutor + "<b>";
-            spanGenero.innerHTML = "Gênero: <b>" + item.nomeGenero + "<b>";
-
-            btnEditar.innerHTML = "Editar";
-            btnDeletar.innerHTML = "Deletar";
-
-            divitem.className = "publicacao";
-            spanTitulo.id = "inputNumero" + item.idLivro;
-            spanTitulo.className = "publicacao-titulo";
-            spanAutor.className = "publicacao-autor";
-            spanPrecoCompra.className = "publicacao-precoCompra";
-            spanPrecoVenda.className = "publicacao-precoVenda";
-            spanGenero.className = "publicacao-genero";
-
-            divButtons.className = "div-buttons"
-
-            btnEditar.className = "publicacao-btn-editar"
-            btnEditar.id = "btnEditar" + item.idLivro;
-            btnEditar.setAttribute("onclick", `editar(${item.idLivro})`);
-
-            btnDeletar.className = "publicacao-btn-editar"
-            btnDeletar.id = "btnDeletar" + item.idLivro;
+              spanPrecoVenda.innerHTML = "Preço de Venda (R$): <b>" + item.precoVenda + "<b>";
+                spanAutor.innerHTML = "Autor do Livro: <b>" + item.nomeAutor + "<b>";
+                  spanGenero.innerHTML = "Gênero: <b>" + item.nomeGenero + "<b>";
+                    spanGenero.innerHTML = "Quantidade de livros: <b>" + resposta.length + "<b>";
+                      
+                      btnEditar.innerHTML = "Editar";
+                      btnDeletar.innerHTML = "Deletar";
+                      
+                      divitem.className = "publicacao";
+                      spanTitulo.id = "inputNumero" + item.idLivro;
+                      spanTitulo.className = "publicacao-titulo";
+                      spanAutor.className = "publicacao-autor";
+                      spanPrecoCompra.className = "publicacao-precoCompra";
+                      spanPrecoVenda.className = "publicacao-precoVenda";
+                      spanGenero.className = "publicacao-genero";
+                      
+                      divButtons.className = "div-buttons"
+                      
+                      btnEditar.className = "publicacao-btn-editar"
+                      btnEditar.id = "btnEditar" + item.idLivro;
+                      btnEditar.setAttribute("onclick", `editar(${item.idLivro})`);
+                      
+                      btnDeletar.className = "publicacao-btn-editar"
+                      btnDeletar.id = "btnDeletar" + item.idLivro;
             btnDeletar.setAttribute("onclick", `deletar(${item.idLivro})`);
 
             divitem.appendChild(spanID);
@@ -176,7 +181,9 @@
       console.error(resposta);
 
     });
+   
   }
 
+  
 
 </script>

@@ -122,19 +122,20 @@
             nome: form_postagem.nome.value
         }
         
-
-    
-     
+        let numeros = ["0","1","2","3","4","5","6","7","8","9"]
+        let especiais = ["-","+","*","&","¨","%","$","#","@","!"]
          
 
             for(let i = 0; i < corpo.nome.length; i++){
-                if( corpo.nome[i] == "0" || corpo.nome[i] == "1" || corpo.nome[i] == "2" || corpo.nome[i] == "3"|| corpo.nome[i] == "4" || corpo.nome[i] == "5" || corpo.nome[i] == "6" || corpo.nome[i] == "7" || corpo.nome[i] == "8" || corpo.nome[i] == "9" || corpo.nome[i] == "!" || corpo.nome[i] == "@" || corpo.nome[i] == "#" || corpo.nome[i] == "$" ||corpo.nome[i] == "%" || corpo.nome[i] == "&" || corpo.nome[i] == "*"){
+               for(let j = 0 ; j < numeros.length ; j++){
+                if( corpo.nome[i] == numeros[j] || corpo.nome[i] == especiais[j]){
                  
                     alert("nome invalido")
                     limparFormulario();
-                    return false
+                    return false;
                     
                 }
+            }
             }
          
 

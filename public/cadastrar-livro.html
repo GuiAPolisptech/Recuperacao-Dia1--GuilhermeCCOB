@@ -139,22 +139,55 @@
     function limparFormulario() {
         document.getElementById("form_postagem").reset();
     }
-
+    
+    let qtd = 0
     function cadastrar() {
+        qtd++
+
         var corpo = {
             titulo: form_postagem.titulo.value,
             fkGenero: form_postagem.fkGenero_lista.value,
             fkAutor: form_postagem.fkAutor_lista.value,
             precoCompra: form_postagem.precoCompra.value,
-            precoVenda: form_postagem.precoVenda.value
+            precoVenda: form_postagem.precoVenda.value,
+            quantidade: qtd 
+
         }
 
+        let precoC = Number(corpo.precoCompra);
+        let precoV = Number(corpo.precoVenda)
+
+        console.log(corpo.fkGenero)
+        if((corpo.fkGenero == 1 || corpo.fkGenero == 2)&&(precoC >= 100)){
+            let acres = 0.225 * precoC;
+            precoV = precoC + acres;
+            corpo.precoVenda = precoV.toString();
+            console.log(corpo.precoVenda);
+            
+        }
+         if((corpo.fkGenero == 1 || corpo.fkGenero == 3)&&(precoC <= 50)){
+            let acres = 0.25 * precoC;
+            precoV = precoC + acres;
+            corpo.precoVenda = precoV.toString();
+            console.log(corpo.precoVenda);
+            
+        }
+         if((corpo.fkGenero == 4)&&(precoC < 100 && precoC  > 50)){
+            let acres = 0.275 * precoC;
+            precoV = precoC + acres;
+            corpo.precoVenda = precoV.toString();
+            console.log(corpo.precoVenda);
+            
+        }
+        
+        
         fetch(`/livros/cadastrar`, {
             method: "post",
             headers: {
                 "Content-Type": "application/json"
             },
             body: JSON.stringify(corpo)
+            
         }).then(function (resposta) {
 
             console.log("resposta: ", resposta);
@@ -183,6 +216,8 @@
         listarAutores()
         listarGeneros()
     }
+
+    var genero = listarGeneros();
 
     function listarAutores() {
         fetch("/autores/listar").then(function (resposta) {
@@ -247,7 +282,7 @@
                         fkGenero_item_lista.value = item.id
                         fkGenero_lista.appendChild(fkGenero_item_lista);
                     }
-
+                    
 
                 });
             } else {

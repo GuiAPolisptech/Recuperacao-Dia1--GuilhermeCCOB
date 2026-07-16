@@ -11,6 +11,8 @@ router.post("/cadastrar", function (req, res) {
     livrosController.cadastrar(req, res);
 });
 
+
+
 router.put("/editar/:id", function (req, res) {
     livrosController.editar(req, res);
 });
